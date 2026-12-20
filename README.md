@@ -10,13 +10,13 @@ vbdul 是一款 VastBase 数据库应急数据恢复工具，类似 Oracle ODU�
 
 # 使用手册
 
-适用版本：v1.1.21 及以上
+适用版本：v1.1.22 及以上
 
 ## 1. 部署
 
 ```bash
-tar xzf vbdul-1.1.21-x86_64.tar.gz        # aarch64 服务器用 vbdul-1.1.21-aarch64.tar.gz
-cd vbdul-1.1.21-x86_64
+tar xzf vbdul-1.1.22-x86_64.tar.gz        # aarch64 服务器用 vbdul-1.1.22-aarch64.tar.gz
+cd vbdul-1.1.22-x86_64
 vi config.dul                             # 按第 2 节配置
 ./vbdul
 ```
@@ -41,7 +41,7 @@ vi config.dul                             # 按第 2 节配置
 | backup_wal_dir | 用备份恢复必填 | 备份对应的 WAL 归档目录 |
 | delimiter | 否 | 导出字段分隔符，默认 `\|` |
 | charset | 否 | 字符集，默认 `UTF8` |
-| ora_number | 否 | VastBase Oracle 兼容 NUMBER 的显示方式，默认 `on` |
+| ora_number | 否 | `number` 列的盘上格式开关，默认 `on`：`on` 按 Oracle NUMBER 二进制解码；`off` 按 PostgreSQL numeric 解码，只在服务器确实把 NUMBER 存成 numeric 时才用。开关与实际存储不符时解出的是另一个数，不会报错 |
 | db_all_exclude | 否 | 建字典时默认跳过的库，默认 `template0,template1,template2` |
 | block_size / byte_order | 否 | 默认 `8192` / `little`，一般不改 |
 
